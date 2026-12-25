@@ -4,9 +4,11 @@ DOMAIN-SUFFIX,udid.pro
 
 #javdb
 DOMAIN-SUFFIX,
+DOMAIN-KEYWORD,jdforrepam
 
 # 域名关键字匹配
 DOMAIN-KEYWORD,t66y
 DOMAIN-KEYWORD,hanime
 DOMAIN-KEYWORD,hembed
 DOMAIN-KEYWORD,han1meviewer
+
