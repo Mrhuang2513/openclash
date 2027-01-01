@@ -1,21 +1,22 @@
-name: Convert Ruleset to MRS  
-on:  
-  workflow_dispatch:  
-jobs:  
-  convert:  
-    runs-on: ubuntu-latest  
-    steps:  
-      - uses: actions/checkout@v4  
-      - name: Download mihomo  
-        run: |  
-          curl -sL -o mihomo.gz "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-v1.19.36.gz"  
-          gunzip mihomo.gz && chmod +x mihomo-linux-amd64-*  
-      - name: Convert  
-        run: |  
-          ./mihomo-linux-amd64-* convert-ruleset classical text list/9one.list 9one.mrs  
-          ./mihomo-linux-amd64-* convert-ruleset classical text list/apple-intelligence.list apple-intelligence.mrs  
-      - name: Upload  
-        uses: actions/upload-artifact@v4  
-        with:  
-          name: mrs-rulesets  
-          path: "*.mrs"  
+name: Convert Ruleset to MRS
+on:
+  workflow_dispatch:
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download mihomo
+        run: |
+          curl -sL -o mihomo.gz "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-compatible-v1.19.36.gz"
+          gunzip mihomo.gz && chmod +x mihomo-linux-amd64-*
+      - name: Convert
+        run: |
+          ./mihomo-linux-amd64-* convert-ruleset classical text list/9one.list 9one.mrs
+          ./mihomo-linux-amd64-* convert-ruleset classical text list/apple-intelligence.list apple-intelligence.mrs
+          ls -la *.mrs
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: mrs-rulesets
+          path: "*.mrs"
